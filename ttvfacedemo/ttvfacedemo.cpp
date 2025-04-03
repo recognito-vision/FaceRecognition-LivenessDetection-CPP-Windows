@@ -37,7 +37,15 @@ int main()
 
     printf("set activation: %d\n\n", ret);
 
+    if (ret < 0) {
+        printf("Activation Failed!\n");
+        return 0;
+    }
     ret = ttv_init((char*)".");
+    if (ret < 0) {
+        printf("Init Engine Failed!\n", ret);
+        return 0;
+    }
 
     printf(" --------------   Image 1  ----------------- \n");
 
